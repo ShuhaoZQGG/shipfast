@@ -8,7 +8,12 @@ export default withAuth(
   },
   {
     callbacks: {
-      authorized: ({ token }) => !!token,
+      // For database sessions, we need to check req instead of token
+      authorized: ({ req }) => {
+        // Get the session token from cookies
+        const token = req.cookies.get("next-auth.session-token") || req.cookies.get("__Secure-next-auth.session-token");
+        return !!token;
+      },
     },
   }
 );
