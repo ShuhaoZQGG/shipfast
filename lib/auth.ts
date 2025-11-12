@@ -1,19 +1,23 @@
 import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import EmailProvider from "next-auth/providers/email";
-import { MongoDBAdapter } from "@auth/mongodb-adapter";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import clientPromise from "@/lib/mongodb-client";
-import prisma from "@/lib/prisma";
-import { isSupabase } from "@/lib/config";
+import { config, isSupabase } from "@/lib/config";
 
-// Choose adapter based on DATABASE_PROVIDER environment variable
-const adapter = isSupabase
-  ? PrismaAdapter(prisma)
-  : MongoDBAdapter(clientPromise);
+// Conditionally import adapters based on DATABASE_PROVIDER
+let adapter: any;
+
+if (isSupabase) {
+  const { PrismaAdapter } = require("@auth/prisma-adapter");
+  const prisma = require("@/lib/prisma").default;
+  adapter = PrismaAdapter(prisma);
+} else {
+  const { MongoDBAdapter } = require("@auth/mongodb-adapter");
+  const clientPromise = require("@/lib/mongodb-client").default;
+  adapter = MongoDBAdapter(clientPromise);
+}
 
 export const authOptions: NextAuthOptions = {
-  adapter: adapter as any,
+  adapter: adapter,
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
