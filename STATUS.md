@@ -16,6 +16,9 @@ All issues have been fixed and the project is ready to deploy!
 ## 📋 Commit History
 
 ```
+2a226e7 - Add comprehensive troubleshooting guide
+010a797 - Fix Supabase provider - prevent MongoDB initialization
+1070c2b - Add project status document
 5ee1f24 - Add missing MongoDB adapter dependency
 61718f9 - Add quick start guide for easy setup
 7ba9074 - Fix Tailwind CSS compilation errors
@@ -100,6 +103,13 @@ git push -u origin main
 - Added `@auth/mongodb-adapter` package
 - Added `mongodb` package
 - Ran npm install
+
+### Issue 3: MongoDB Error When Using Supabase ✅
+**Problem:** `MongoParseError: Invalid scheme` when `DATABASE_PROVIDER="supabase"`
+**Solution:**
+- Added conditional adapter loading in `lib/auth.ts`
+- Only initialize MongoDB client when provider is "mongodb"
+- Prevents MongoDB connection attempts when using Supabase
 
 ## 🧪 Tested Features
 
