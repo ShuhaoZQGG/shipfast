@@ -9,12 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "var(--primary)",
-        "primary-content": "var(--primary-content)",
-        secondary: "var(--secondary)",
-        accent: "var(--accent)",
-        neutral: "var(--neutral)",
-        "base-100": "var(--base-100)",
+        primary: {
+          DEFAULT: "#3b82f6",
+          content: "#ffffff",
+        },
+        secondary: "#f59e0b",
+        accent: "#10b981",
       },
     },
   },
